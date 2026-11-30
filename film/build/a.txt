@@ -1,0 +1,8 @@
+file 'a1.wav'
+file 'a2.wav'
+file 'a3.wav'
+file 'a4.wav'
+file 'a5.wav'
+file 'a6.wav'
+file 'a7.wav'
+file 'a8.wav'

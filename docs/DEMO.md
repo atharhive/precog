@@ -1,68 +1,37 @@
 # Demo film
 
-`film/precog-demo.mp4` is 1:51, silent, 1600x900, and built entirely from the repo:
-`film/scenes.html` renders the cards, `web/` produces the live frames, and
-`film/build.sh` assembles the clips with ffmpeg. Rebuild it with:
+`film/precog-demo.mp4`: 1:10, 1600x900, 25 fps, generated narration, captions burned in.
+Rebuild with `make film`. Every input is in the repo.
+
+## How it is made
+
+| part | source |
+|---|---|
+| card scenes | `film/scenes.html`, rendered as stills at 1600x900 |
+| live app frames | `web/` in capture mode: `?shot=N` paints the first N events of a request with no timers, so a recorder can step the demo frame by frame instead of racing a `setInterval` |
+| repository shot | the public GitHub page |
+| narration | eight clips in `film/vo/`, one per beat |
+| assembly | `film/build_film.py`: each segment's length is derived from its own narration clip, so picture and sound cannot drift |
 
 ```bash
-cd film && ./build.sh
+cd film && python3 build_film.py
 ```
 
-## Shot list
+## Beats
 
-| time | shot | what it is |
+| time | caption | picture |
 |---|---|---|
-| 0:00 | title | PRECOG, Techfest x Rezolve AI, Challenge 1 |
-| 0:08 | the gap | ACP, UCP and AP2 all start after the sentence ends |
-| 0:21 | live, mid-stream | 1074 candidates falling, branches pre-built, ledger moving |
-| 0:34 | live, committed | one product left, order committed, six words early |
-| 0:46 | the machine | parse, posterior, decide, speculate |
-| 0:59 | the rule | the loss function, and the 90% break-even precision |
-| 1:11 | the frontier | eight policies, published |
-| 1:23 | the ledger | 12 branches, 1 committed, 0.2 ms wasted, 980 ms saved |
-| 1:32 | what we do not claim | six wrong commits, stated plainly |
-| 1:44 | close | the order exists before the sentence does |
+| 0:00 | shopping agents wait. salespeople do not. | live app, mid-request |
+| 0:09 | one word at a time - every candidate kept | title card |
+| 0:17 | 1074 products then one | the capture sequence, one frame per word |
+| 0:24 | commit only when one product is left | the rule card |
+| 0:34 | the order is pre-built and reversible | branches committing, ledger settling |
+| 0:44 | 97% accurate - 12 us per word - 0 model calls | the policy frontier |
+| 0:56 | 35 tests - python 3.9 to 3.12 - no dependencies | the repository |
+| 1:05 | the order exists before the sentence does | close |
 
-## Narration, if you record a voice track
+## Re-recording with your own voice
 
-Record this over the film, then `ffmpeg -i precog-demo.mp4 -i voice.wav -c:v copy -c:a aac -shortest out.mp4`.
-
-> Shopping agents wait for you to stop talking. A good salesperson does not. They are already
-> walking to the shelf halfway through the sentence.
->
-> Every commerce protocol shipped so far, ACP, UCP, AP2, begins after the request is complete.
-> That leaves a gap of a few hundred milliseconds, and nobody owns it.
->
-> This is PRECOG. It reads the request one word at a time and keeps every product the words
-> still allow. One thousand and seventy four, then a hundred and twenty eight, then twenty
-> nine, then one.
->
-> The belief is a single integer. Every catalogue value is a bitmask, so narrowing it costs one
-> AND instruction. Twelve microseconds per word, on a laptop, with no model call.
->
-> It commits on a fact, not a feeling: when the catalogue has exactly one answer left. The loss
-> punishes a wrong commit twenty two times harder than it rewards a word of earliness, so the
-> break even precision is about ninety percent.
->
-> And while you are still speaking, it has already built the order. Stock held, delivery dated,
-> coupon applied, payment mandate bounded by your own budget. If it guessed wrong, the branch
-> is dropped for a fraction of a millisecond. Twelve branches opened, one committed, zero
-> charged.
->
-> On the organisers' scorer: ninety seven percent accuracy, eight percent of the request early,
-> six wrong commits, and we publish all eight policy settings that trade those against each
-> other.
->
-> The benchmark ceiling is forty nine point eight and the serious entries are all inside three
-> points of each other. The benchmark is not the differentiator. The layer underneath it is.
->
-> The order exists before the sentence does.
-
-## Re-recording the live segment
-
-```bash
-python3 service/app.py          # http://localhost:8000
-```
-
-Click the first preset and screen-record 0:00 to 0:20 of it. The engine is deterministic, so
-the branch ids, prices and ledger numbers are identical on every run.
+The narration text is in `film/build_film.py` next to each segment. Replace the clips in
+`film/vo/` with your own recordings of the same lines, keep the filenames, and rerun the
+build. The captions and the timing follow the audio automatically.

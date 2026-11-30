@@ -12,6 +12,10 @@ const PRESETS = [
   { text: "mujhe like kaala Urbanyx jacket budget saadhe teen hazaar, M size milega?", earliest: 11 },
 ];
 
+const QS = new URLSearchParams(location.search);
+const SHOT = QS.get("shot");          // capture mode: paint the first N events, no timers
+const SHOT_TEXT = QS.get("text");
+
 let TOTAL = 1074;
 let ID_INDEX = {};
 let gridCells = [];
@@ -38,6 +42,49 @@ async function boot() {
   $("run").addEventListener("click", () => run($("input").value.trim()));
   $("input").addEventListener("keydown", (e) => { if (e.key === "Enter") run($("input").value.trim()); });
   $("score-btn").addEventListener("click", score);
+
+  // capture mode exists so the film can be assembled frame by frame without
+  // racing a setInterval; it paints exactly the first N events and stops.
+  if (SHOT !== null && SHOT_TEXT) runShot(SHOT_TEXT, Number(SHOT) || 0);
+}
+
+async function loadShot(text) {
+  const data = await fetch("/api/play", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text }),
+  }).then((r) => r.json());
+  window.__data = data;
+  window.__paintTo(0);
+  return data.events.length;
+}
+
+// repaint to the first n events without reloading the page, so a recorder can
+// step the demo at its own pace and capture true intermediate states
+window.__paintTo = (n) => {
+  const data = window.__data;
+  if (!data) return;
+  reset();
+  buildTimeline(data.events.length, null);
+  for (const ev of data.events.slice(0, n)) paint(ev);
+  if (n >= data.events.length) settle(data);
+  document.body.dataset.ready = "1";
+};
+
+window.__loadShot = loadShot;
+
+async function runShot(text, n) {
+  const data = await fetch("/api/play", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text }),
+  }).then((r) => r.json());
+  reset();
+  const events = data.events || [];
+  buildTimeline(events.length, null);
+  $("f-latency").textContent = (events.length
+    ? events.reduce((a, e) => a + e.latency_ms, 0) / events.length : 0).toFixed(2);
+  for (const ev of events.slice(0, n)) paint(ev);
+  if (n >= events.length) settle(data);
+  document.body.dataset.ready = "1";
 }
 
 function buildGrid(n) {

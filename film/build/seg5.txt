@@ -1,0 +1,13 @@
+file '/home/ubuntu/repos/precog/film/cap/f020.png'
+duration 1.6953
+file '/home/ubuntu/repos/precog/film/cap/f022.png'
+duration 1.6953
+file '/home/ubuntu/repos/precog/film/cap/f024.png'
+duration 1.6953
+file '/home/ubuntu/repos/precog/film/cap/f026.png'
+duration 1.6953
+file '/home/ubuntu/repos/precog/film/cap/f028.png'
+duration 1.6953
+file '/home/ubuntu/repos/precog/film/cap/f031.png'
+duration 1.6953
+file '/home/ubuntu/repos/precog/film/cap/f031.png'
