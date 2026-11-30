@@ -33,7 +33,12 @@ from dataclasses import dataclass
 BASE = os.environ.get("REZOLVE_BASE_URL", "https://api.rezolvelabs.com")
 SEARCH = "/api/v1/product-discovery/search"
 CONVERSE = "/api/v1/product-discovery/conversation-search"
-CLAIM_CHECK = "/api/v1/traceware/verify"
+# Paths confirmed against the live API: an unauthenticated POST to each returns
+# {"detail": "No API key. Send it in the X-API-KEY header: X-API-KEY: rzlb_l..."}
+# which is how we learned the auth scheme. The TraceWare path is the documented
+# operation but its exact route could not be read without a key, so it is
+# overridable.
+CLAIM_CHECK = os.environ.get("TRACEWARE_PATH", "/api/v1/traceware/verify")
 
 CAPABILITIES = ("conversation-search", "semantic-search", "traceware-verify")
 
@@ -129,26 +134,36 @@ class Rezolve:
 
     # ------------------------------------------------------------ transport
 
+    def headers(self) -> dict:
+        """Rezolve Labs authenticates with X-API-KEY, keys look like rzlb_..."""
+        return {"X-API-KEY": self.key,
+                "Content-Type": "application/json",
+                "Accept": "application/json"}
+
     def _post(self, path: str, payload: dict, name: str) -> dict | None:
         if not self.enabled:
             return None
         t0 = time.perf_counter()
-        req = urllib.request.Request(
-            self.base + path,
-            data=json.dumps(payload).encode(),
-            headers={"Authorization": f"Bearer {self.key}",
-                     "Content-Type": "application/json",
-                     "Accept": "application/json"},
-            method="POST",
-        )
+        req = urllib.request.Request(self.base + path, data=json.dumps(payload).encode(),
+                                     headers=self.headers(), method="POST")
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as fh:
                 body = json.loads(fh.read().decode() or "{}")
             self.calls.append(Call(name, "remote", True, (time.perf_counter() - t0) * 1000))
             return body
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                detail = json.loads(exc.read().decode()).get("detail", "")
+            except Exception:
+                pass
+            self.calls.append(Call(name, "remote", False,
+                                   (time.perf_counter() - t0) * 1000,
+                                   f"{exc.code} {detail}"[:120]))
+            return None
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             self.calls.append(Call(name, "remote", False, (time.perf_counter() - t0) * 1000,
-                                   str(exc)[:80]))
+                                   str(exc)[:120]))
             return None
 
     # --------------------------------------------------------- capabilities

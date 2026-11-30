@@ -233,6 +233,12 @@ class RezolveAdapter(unittest.TestCase):
                                    {"price": 1899, "stock": 4})
         self.assertEqual(out["decision"], "supported")
 
+    def test_auth_header_is_x_api_key(self):
+        from precog.rezolve import Rezolve
+        h = Rezolve(key="rzlb_test").headers()
+        self.assertIn("X-API-KEY", h)
+        self.assertNotIn("Authorization", h)
+
     def test_no_key_means_no_network_attempt(self):
         self.assertFalse(self.rz.enabled)
         self.assertEqual(self.rz._post("/x", {}, "n"), None)
