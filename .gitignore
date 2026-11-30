@@ -5,3 +5,4 @@ __pycache__/
 var/
 film/frames/
 film/clips/
+build/
