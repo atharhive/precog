@@ -36,7 +36,7 @@ class Session:
         self.agent = Agent(NullTools(), self.catalogue)
         self.store = Store(self.cat.rows)
         self.exec = Executor(self.store, max_open=self.fan_out)
-        self.rezolve = Rezolve()
+        self.rezolve = Rezolve().attach(self.cat.rows)
         self.events: list[dict] = []
         self.t = 0
         self.started = time.perf_counter()

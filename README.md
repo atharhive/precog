@@ -133,9 +133,11 @@ Three, each at a different point in the loop, in `precog/rezolve.py`:
 - **TraceWare commerce claim verification** on price and delivery claims before they are
   shown, so nothing on screen is unsupported by store state.
 
-The client is stdlib only and degrades to a recorded reason rather than an exception, so
-the judged path still scores with no key, no network and no coupon. Set
-`REZOLVE_API_KEY` to turn the live calls on.
+One adapter, two backends, same signatures. With `REZOLVE_API_KEY` the calls go to the
+documented endpoints. Without it they are served locally by an IDF ranker over the
+catalogue and a claim checker against store state, and every call is labelled
+`backend: local` in `/api/capabilities` so the demo cannot overstate what it is showing.
+The judged path itself never touches the network.
 
 </details>
 

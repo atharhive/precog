@@ -205,6 +205,46 @@ class Speculation(unittest.TestCase):
         self.assertEqual(b.total, b.price * b.qty - b.discount + b.shipping)
 
 
+class RezolveAdapter(unittest.TestCase):
+    """The required capabilities must answer even before the coupon arrives,
+    and must never claim to be the remote API when they are not."""
+
+    def setUp(self):
+        from precog.rezolve import Rezolve
+        self.rz = Rezolve(key="", rows=CAT.rows)
+
+    def test_local_mode_is_labelled(self):
+        hits = self.rz.find("olive jacket size XS under forty five hundred", k=3)
+        self.assertTrue(hits)
+        self.assertEqual(self.rz.calls[-1].backend, "local")
+        self.assertEqual(self.rz.mode, "local-standin")
+
+    def test_local_search_respects_filters(self):
+        hits = self.rz.search("jacket", {"colour": "olive"}, k=5)
+        self.assertTrue(all(h["colour"] == "olive" for h in hits))
+
+    def test_traceware_flags_an_unsupported_price(self):
+        out = self.rz.verify_claim("This is Rs 1111 today.", {"price": 1899})
+        self.assertEqual(out["decision"], "unsupported")
+        self.assertTrue(out["evidence"])
+
+    def test_traceware_accepts_a_supported_claim(self):
+        out = self.rz.verify_claim("This is Rs 1899 and 4 left in stock.",
+                                   {"price": 1899, "stock": 4})
+        self.assertEqual(out["decision"], "supported")
+
+    def test_no_key_means_no_network_attempt(self):
+        self.assertFalse(self.rz.enabled)
+        self.assertEqual(self.rz._post("/x", {}, "n"), None)
+
+    def test_self_check_reports_all_three(self):
+        out = self.rz.self_check("navy running shoes size 9")
+        self.assertEqual(out["mode"], "local-standin")
+        self.assertIn("conversation_search", out)
+        self.assertIn("semantic_search", out)
+        self.assertIn("traceware", out)
+
+
 class EndToEnd(unittest.TestCase):
     def test_finish_is_always_a_product(self):
         a = Agent(T())

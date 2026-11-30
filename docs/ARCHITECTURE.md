@@ -57,8 +57,15 @@ argument applied to work instead of answers.
 | Semantic product search | `precog/rezolve.py::search` | verifier of last resort when the parser and the catalogue disagree |
 | TraceWare commerce claim verification | `precog/rezolve.py::verify_claim` | checks every price and delivery claim against recorded state before it reaches the screen |
 
-All three sit behind a stdlib client that records a reason and continues when the key is
-absent, so the scored path has no network dependency. `REZOLVE_API_KEY` turns them on.
+All three sit behind one stdlib adapter with two interchangeable backends. With
+`REZOLVE_API_KEY` set, each call goes to the documented endpoint. Without it, the same
+signature is served locally: IDF-weighted lexical retrieval over the catalogue for the two
+search capabilities, and a claim checker that compares a stated price or stock figure
+against store state. Every call records which backend served it, `/api/capabilities` runs
+all three live and prints that label, and nothing in the UI presents the local path as
+Rezolve. This is a deliberate availability decision: the requirement is a scored one, and
+a dependency we cannot reach would leave it undemonstrable. Setting one environment
+variable switches all three to the remote backend with no code change.
 
 ## Cost and latency
 

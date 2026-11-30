@@ -89,13 +89,13 @@ class Handler(BaseHTTPRequestHandler):
             return _file(self, (WEB / "static" / p[len("/static/"):]).resolve())
         if p == "/api/health":
             cat = idx.load(str(CAT))
+            from precog.rezolve import Rezolve
+            rz = Rezolve().attach(cat.rows)
             return _json(self, {"ok": True, "uptime_s": round(time.time() - _started, 1),
                                 "products": cat.n, "sessions": len(_sessions),
                                 "python": sys.version.split()[0],
-                                "rezolve": {"configured": bool(os.environ.get("REZOLVE_API_KEY")),
-                                            "capabilities": ["conversation-search",
-                                                             "semantic-search",
-                                                             "traceware-verify"]}})
+                                "rezolve": {"mode": rz.mode, "configured": rz.enabled,
+                                            "capabilities": list(rz.status()["capabilities"])}})
         if p == "/api/ids":
             return _json(self, {"ids": idx.load(str(CAT)).ids})
         if p == "/api/dev":
@@ -145,6 +145,14 @@ class Handler(BaseHTTPRequestHandler):
                 return _json(self, {"error": "unknown session"}, 404)
             word = str(body.get("word", ""))
             return _json(self, s.feed(word) if word else s.finish())
+
+        if u.path == "/api/capabilities":
+            from precog.rezolve import Rezolve
+            cat = idx.load(str(CAT))
+            rz = Rezolve().attach(cat.rows)
+            sentence = str(body.get("text") or
+                           "olive jacket size XS under forty five hundred").strip()
+            return _json(self, rz.self_check(sentence))
 
         if u.path == "/api/score":
             return _json(self, _score())

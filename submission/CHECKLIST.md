@@ -16,11 +16,13 @@ Round 1 requires one Google Drive folder containing four things. This is where e
 
 1. **Register and get the Team ID.** Registration and Round 1 close at 23:59 IST on 30
    November 2026. Only the team leader can submit.
-2. **Redeem the Rezolve Labs coupon** and export the key:
-   `export REZOLVE_API_KEY=...`. Then run `python3 service/app.py` and confirm the finder
-   and verifier calls appear in the console. Access is invite-gated, so this is the one
-   step that can block the submission; the scored path does not need it, the requirement
-   does.
+2. **Redeem the Rezolve Labs coupon** and export the key: `export REZOLVE_API_KEY=...`.
+   Sign in at `rezolvelabs.com/site` with **the exact email the Techfest invitation was
+   sent to**; the gate is by invitation and refuses other domains. If the one-time link
+   never arrives, raise a Doubt on the competition portal (the mandated channel) and quote
+   the deadline. Until then the adapter serves the same three capabilities from its local
+   backend and labels every call `backend: local`, so the live demo still shows all three
+   working. `GET /api/capabilities` prints exactly what ran.
 3. **Re-record 20 seconds of the live demo** if you want your own voice on it. Everything
    is deterministic, so the numbers match the film exactly.
 4. **Pick the demo request in advance.** The first preset is the strongest one: it commits
