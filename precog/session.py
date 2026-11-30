@@ -29,6 +29,7 @@ class Session:
     catalogue: str | None = None
     budget_cap: int | None = None
     fan_out: int = 3
+    speculate_under: int = 12
 
     def __post_init__(self):
         self.cat = idx.load(self.catalogue)
@@ -57,8 +58,12 @@ class Session:
         out = self.agent.observe(word)
         mask = self.agent.parser.mask()
 
-        # speculative fan-out over the surviving candidates, before we commit
-        top = self.cat.ids_in(mask, self.fan_out)
+        # Speculation is only worth it once the belief is narrow: pre-building a
+        # transaction for one of 1074 products is work for nothing. This is the
+        # same commit-or-wait logic applied to *work*, not to answers.
+        n = mask.bit_count()
+        width = self.fan_out if n <= 3 else (2 if n <= 6 else (1 if n <= self.speculate_under else 0))
+        top = self.cat.ids_in(mask, width) if width else []
         for pid in top:
             self.exec.speculate(pid, word=self.t, cap=self.budget_cap)
         live = {b.product_id for b in self.exec.open.values()}
@@ -107,6 +112,7 @@ class Session:
             "slots": {k: v.to_json() for k, v in self.agent.parser.slots.items()},
             "filters": self.agent.parser.filters(),
             "candidates": mask.bit_count(),
+            "mask_hex": format(mask, "x"),
             "candidate_ids": self.cat.ids_in(mask, 6),
             "branches": [b.to_json() for b in list(self.exec.open.values())[:8]],
             "ledger": self.exec.stats(),

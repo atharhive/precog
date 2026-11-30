@@ -106,17 +106,14 @@ def number_at(toks: list[str], i: int) -> tuple[int | None, int]:
     j = i
     while j < len(toks):
         t = toks[j]
-        if t in _NUM:
-            if t in _HINDI and _NUM[t] >= 1000:  # bare "hazaar"
-                total += max(current, 1) * _NUM[t]
-                current = 0
-            else:
-                current += _NUM[t]
-        elif t in _HUNDRED:
-            current = max(current, 1) * 100
-        elif t in _THOUSAND:
+        # scale words first: "sau" and "hazaar" are also in the Roman-Hindi table
+        if t in _THOUSAND:
             total += max(current, 1) * 1000
             current = 0
+        elif t in _HUNDRED:
+            current = max(current, 1) * 100
+        elif t in _NUM:
+            current += _NUM[t]
         else:
             break
         seen = True
@@ -281,6 +278,6 @@ STOPWORDS = {
 
 
 def is_amount_word(tok: str) -> bool:
-    return tok in _NUM or tok in _HUNDRED or tok in _THOUSAND or bool(
-        _AMOUNT_RE.match(tok.replace(",", ""))
-    )
+    return (tok in _NUM or tok in _HUNDRED or tok in _THOUSAND
+            or tok in _HALF or tok in _ONE_HALF
+            or bool(_AMOUNT_RE.match(tok.replace(",", ""))))

@@ -86,12 +86,14 @@ class Handler(BaseHTTPRequestHandler):
         if p in ("/", "/index.html"):
             return _file(self, WEB / "index.html")
         if p.startswith("/static/"):
-            return _file(self, (WEB / p[len("/static/"):]).resolve())
+            return _file(self, (WEB / "static" / p[len("/static/"):]).resolve())
         if p == "/api/health":
             cat = idx.load(str(CAT))
             return _json(self, {"ok": True, "uptime_s": round(time.time() - _started, 1),
                                 "products": cat.n, "sessions": len(_sessions),
                                 "python": sys.version.split()[0]})
+        if p == "/api/ids":
+            return _json(self, {"ids": idx.load(str(CAT)).ids})
         if p == "/api/dev":
             return _json(self, {"requests": _dev_requests()})
         if p == "/api/catalogue":

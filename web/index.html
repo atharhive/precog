@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PRECOG — speculative execution for commerce</title>
+<meta name="description" content="An anticipatory shopping agent that pre-executes the order before the sentence ends." />
+<link rel="stylesheet" href="/static/app.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2308090b'/><circle cx='16' cy='16' r='6' fill='%23c8ff4d'/></svg>" />
+</head>
+<body>
+<div class="grain"></div>
+<div class="glow"></div>
+
+<header class="bar">
+  <div class="brand">
+    <span class="mark"></span>
+    <span class="wordmark">PRECOG</span>
+    <span class="tag">speculative execution for commerce</span>
+  </div>
+  <div class="facts">
+    <span class="fact"><b id="f-products">1074</b> products</span>
+    <span class="fact"><b id="f-latency">0.0</b> ms / word</span>
+    <span class="fact"><b id="f-score">–</b> judged score</span>
+    <button id="score-btn" class="ghost">run scorer</button>
+  </div>
+</header>
+
+<main class="stage">
+
+  <!-- column 1: what the shopper said -->
+  <section class="panel say">
+    <div class="panel-head">
+      <h2>Utterance</h2>
+      <span class="meta" id="pos">word 0 of 0</span>
+    </div>
+
+    <div class="utterance" id="utterance" aria-live="polite"></div>
+
+    <div class="slots" id="slots">
+      <div class="slot" data-slot="category"><label>category</label><span>—</span></div>
+      <div class="slot" data-slot="colour"><label>colour</label><span>—</span></div>
+      <div class="slot" data-slot="size"><label>size</label><span>—</span></div>
+      <div class="slot" data-slot="brand"><label>brand</label><span>—</span></div>
+      <div class="slot" data-slot="max_price"><label>budget</label><span>—</span></div>
+    </div>
+
+    <div class="decision" id="decision">
+      <span class="dot"></span><span id="decision-text">waiting for a request</span>
+    </div>
+
+    <div class="controls">
+      <input id="input" placeholder="Type a request, or pick one below" autocomplete="off" />
+      <button id="run" class="primary">Run</button>
+    </div>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <!-- column 2: the belief collapsing -->
+  <section class="panel belief">
+    <div class="panel-head">
+      <h2>Posterior</h2>
+      <span class="meta">exact, not sampled</span>
+    </div>
+
+    <div class="counter">
+      <div class="big" id="candidates">1074</div>
+      <div class="big-label">candidates left</div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+
+    <div class="grid" id="grid" aria-hidden="true"></div>
+
+    <div class="legend">
+      <span><i class="sw alive"></i>alive</span>
+      <span><i class="sw dead"></i>eliminated</span>
+      <span><i class="sw spec"></i>speculated</span>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- column 3: the transaction, pre-built -->
+  <section class="panel orders">
+    <div class="panel-head">
+      <h2>Speculative orders</h2>
+      <span class="meta" id="open-count">0 open</span>
+    </div>
+    <div class="branches" id="branches">
+      <div class="empty">Nothing pre-built yet.<br /><span>Branches appear the moment a candidate survives.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ledger" id="ledger">
+  <div class="stat"><label>speculated</label><b id="l-spec">0</b></div>
+  <div class="stat"><label>committed</label><b id="l-hit">0</b></div>
+  <div class="stat"><label>aborted</label><b id="l-abort">0</b></div>
+  <div class="stat"><label>hit rate</label><b id="l-rate">–</b></div>
+  <div class="stat"><label>wasted compute</label><b id="l-waste">0 ms</b></div>
+  <div class="stat"><label>net latency saved</label><b id="l-net">0 ms</b></div>
+  <div class="stat wide"><label>implied cost</label><b id="l-cost">₹0.0000</b> <span>per session</span></div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

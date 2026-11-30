@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: engineering tests
+        run: python -m unittest discover -s tests -v
+      - name: official scorer on the public dev set
+        run: python bench/evaluate.py --agent agent_entry.py
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: service boots and answers
+        run: |
+          python service/app.py &
+          sleep 2
+          curl -fsS localhost:8000/api/health
+          curl -fsS -X POST localhost:8000/api/play \
+            -H 'content-type: application/json' \
+            -d '{"text":"get me olive size XS uh jacket by Urbanyx, for under forty five hundred please"}'

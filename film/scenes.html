@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PRECOG film</title>
+<style>
+  :root{--bg:#06070a;--ink:#e9ecf1;--muted:#8f98a8;--faint:#5c6575;--lime:#c8ff4d;--teal:#57e3c4;--red:#ff5f57;
+        --mono:ui-monospace,"DejaVu Sans Mono",Menlo,monospace;--sans:"DejaVu Sans",ui-sans-serif,system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1600px;height:900px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  .scene{position:absolute;inset:0;padding:96px 110px;display:none;flex-direction:column;justify-content:center}
+  .scene.on{display:flex}
+  .glow{position:absolute;inset:-30% 10% auto -30%;height:70%;background:radial-gradient(55% 55% at 40% 0%,rgba(200,255,77,.10),transparent 70%);filter:blur(24px)}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+  .kicker{font-family:var(--mono);font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);margin-bottom:26px}
+  h1{font-size:104px;line-height:.96;letter-spacing:-.04em;margin:0;font-weight:700}
+  h1 .lime{color:var(--lime)}
+  h2{font-size:62px;line-height:1.08;letter-spacing:-.025em;margin:0 0 30px;font-weight:700;max-width:1300px}
+  p{font-size:27px;line-height:1.5;color:var(--muted);margin:0;max-width:1150px}
+  .mono{font-family:var(--mono)}
+  .row{display:flex;gap:26px;align-items:center}
+  .chip{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 22px;font-family:var(--mono);font-size:18px;letter-spacing:.1em;color:var(--muted)}
+  .chip.lit{border-color:rgba(200,255,77,.7);color:var(--lime);box-shadow:0 0 34px rgba(200,255,77,.18)}
+  .arrow{color:var(--faint);font-size:24px}
+  .big{font-family:var(--mono);font-size:150px;line-height:1;letter-spacing:-.05em}
+  .flow{display:flex;gap:34px;align-items:stretch;margin-top:18px}
+  .card{flex:1;border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:30px 30px 34px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+  .card em{display:block;font-style:normal;font-family:var(--mono);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+  .card b{display:block;font-size:34px;font-family:var(--mono);letter-spacing:-.02em;margin-bottom:12px}
+  .card span{font-size:20px;line-height:1.45;color:var(--muted)}
+  .formula{font-family:var(--mono);font-size:30px;color:var(--ink);border-left:3px solid var(--lime);padding:10px 0 10px 26px;margin:26px 0;letter-spacing:-.01em}
+  .formula small{display:block;font-size:19px;color:var(--muted);margin-top:12px;letter-spacing:0}
+  table{border-collapse:collapse;font-family:var(--mono);font-size:19px;margin-top:14px}
+  th,td{text-align:left;padding:9px 26px 9px 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--muted)}
+  th{color:var(--faint);font-weight:400;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+  tr.hi td{color:var(--lime)}
+  .stats{display:flex;gap:76px;margin-top:22px}
+  .stat em{display:block;font-style:normal;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .stat b{font-family:var(--mono);font-size:64px;font-weight:500;letter-spacing:-.03em}
+  .footer{position:absolute;left:110px;bottom:64px;font-family:var(--mono);font-size:15px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grid-bg"></div>
+
+<section class="scene" id="s1">
+  <div class="kicker">Techfest IIT Bombay &nbsp;&times;&nbsp; Rezolve AI &nbsp;&middot;&nbsp; AgentX, Challenge 1</div>
+  <h1>PRECOG</h1>
+  <p style="margin-top:26px;font-size:34px;color:var(--ink)">Speculative execution for commerce.</p>
+  <p style="margin-top:14px">The order exists before the sentence does.</p>
+  <div class="footer">1074 products &nbsp;&rarr;&nbsp; 1</div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="kicker">The gap</div>
+  <h2>Every commerce protocol starts <span style="color:var(--faint)">after</span> you finish typing.</h2>
+  <div class="row" style="margin-top:18px">
+    <span class="chip">ACP</span><span class="chip">UCP</span><span class="chip">AP2</span>
+    <span class="arrow">&rarr;</span>
+    <span class="chip" style="border-style:dashed">feed &middot; cart &middot; checkout &middot; mandate</span>
+    <span class="arrow">&rarr;</span>
+    <span class="chip lit">the 400 ms nobody owns</span>
+  </div>
+  <p style="margin-top:44px">A good salesperson is already walking to the shelf halfway through the sentence.
+  No agent does that, because being early and being wrong look identical until the last word.</p>
+</section>
+
+<section class="scene" id="s3">
+  <div class="kicker">The machine</div>
+  <h2>One integer is the whole belief.</h2>
+  <div class="flow">
+    <div class="card"><em>parse</em><b>5 slots</b><span>category, colour, size, brand, budget. Ambiguous words keep a set, never a guess.</span></div>
+    <div class="card"><em>posterior</em><b>1074 bits</b><span>Every value is a precomputed bitmask. Narrowing is one AND and a popcount.</span></div>
+    <div class="card"><em>decide</em><b>singleton</b><span>Commit only when the catalogue has exactly one answer left. A fact, not a score.</span></div>
+    <div class="card"><em>speculate</em><b>pre-execute</b><span>Stock, delivery, coupon, mandate, built and thrown away for free.</span></div>
+  </div>
+  <p style="margin-top:40px" class="mono">12 &micro;s per word &nbsp;&middot;&nbsp; 0 model calls in the hot loop &nbsp;&middot;&nbsp; CPU only</p>
+</section>
+
+<section class="scene" id="s4">
+  <div class="kicker">The rule, not a threshold</div>
+  <h2>One mistake costs 22 words of earliness.</h2>
+  <div class="formula">score = 0.4 &middot; correct + 0.6 &middot; early/n &minus; 1.0 &middot; wrong &minus; 0.02 &middot; wasted
+    <small>Committing beats waiting only above 90% precision. So we commit on exactness, and hold only when the freshest slot is one shoppers revise.</small></div>
+  <p>Eight policy settings measured, published, and plotted against the ceiling. The default is the best point on that frontier.</p>
+</section>
+
+<section class="scene" id="s5">
+  <div class="kicker">The frontier we publish</div>
+  <h2>The trade-off is the contribution.</h2>
+  <table>
+    <tr><th>policy</th><th>accuracy</th><th>wrong</th><th>earliness</th><th>score</th></tr>
+    <tr class="hi"><td>block size+colour (default)</td><td>0.967</td><td>6</td><td>8.3%</td><td>41.6</td></tr>
+    <tr><td>block size+colour+brand</td><td>0.970</td><td>5</td><td>6.2%</td><td>40.9</td></tr>
+    <tr><td>redundancy test only</td><td>0.977</td><td>3</td><td>3.5%</td><td>40.2</td></tr>
+    <tr><td>commit at first singleton</td><td>0.917</td><td>21</td><td>16.6%</td><td>39.6</td></tr>
+  </table>
+  <p style="margin-top:34px">Ceiling 49.8. Every serious public entry sits between 44.9 and 48.3. The metric is
+  saturated, so the differentiator has to be the layer underneath it.</p>
+</section>
+
+<section class="scene" id="s6">
+  <div class="kicker">The ledger, live</div>
+  <h2>Prediction is cheap when the undo is free.</h2>
+  <div class="stats">
+    <div class="stat"><em>branches opened</em><b>12</b></div>
+    <div class="stat"><em>committed</em><b>1</b></div>
+    <div class="stat"><em>wasted compute</em><b>0.2<span style="font-size:30px"> ms</span></b></div>
+    <div class="stat"><em>net saved</em><b>980<span style="font-size:30px"> ms</span></b></div>
+  </div>
+  <p style="margin-top:48px">Nothing is charged. Nothing is reserved beyond a soft hold. A wrong guess costs a cache
+  invalidation, not a refund, and that is the entire reason pre-execution is affordable.</p>
+</section>
+
+<section class="scene" id="s7">
+  <div class="kicker">What we are not claiming</div>
+  <h2>The benchmark is a knife fight in a three-point band.</h2>
+  <p>We report 41.6 with six wrong commits, all of them late human revisions that arrive after a
+  correct commit. The redundancy-gated variant gets to three. We publish both, because a number
+  without its trade-off is marketing.</p>
+  <p style="margin-top:30px">25 of 100 points are the benchmark. The other 75 are depth, robustness, innovation,
+  feasibility and the ten minutes in front of the jury.</p>
+</section>
+
+<section class="scene" id="s8">
+  <div class="kicker">PRECOG</div>
+  <h1 style="font-size:88px">The order exists<br />before the sentence does.</h1>
+  <p style="margin-top:34px" class="mono">github.com/atharhive/precog &nbsp;&middot;&nbsp; standard library only &nbsp;&middot;&nbsp; 28 tests</p>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get("s") || "1";
+  document.getElementById("s" + n).classList.add("on");
+</script>
+</body>
+</html>

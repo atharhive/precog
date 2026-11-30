@@ -36,6 +36,7 @@ class Policy:
     quiet_window: int = int(os.environ.get("PRECOG_QUIET", 0))
     require_redundant: bool = os.environ.get("PRECOG_REDUNDANT") == "1"
     block_freshest: str = os.environ.get("PRECOG_BLOCK", "size,colour")
+    block_window: int = int(os.environ.get("PRECOG_BLOCK_WINDOW", 99))
     # calibrated on a held-out split; see scripts/calibrate.py
     min_margin: int = 0
     commits: int = 0
@@ -64,8 +65,11 @@ class Policy:
         if correction_age <= self.hold_after_cue:
             self._note("revision_in_flight")
             return None, "revision_in_flight"
+        # a revision lands within a few words of the value it revises, so the
+        # block is a decaying window, not a permanent one
         blocked = {b.strip() for b in self.block_freshest.split(",") if b.strip()}
-        if freshest in blocked and not redundant_last:
+        if (freshest in blocked and not redundant_last
+                and since_update <= self.block_window):
             self._note("freshest_blocked")
             return None, "freshest_blocked"
         if self.require_redundant and not redundant_last:

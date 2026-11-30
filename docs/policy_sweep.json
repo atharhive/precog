@@ -1,0 +1,58 @@
+[
+ {
+  "config": "commit at first singleton (aggressive)",
+  "accuracy": 0.917,
+  "wrong": 21,
+  "earliness": 16.6,
+  "score": 39.6
+ },
+ {
+  "config": "block size, permanent",
+  "accuracy": 0.957,
+  "wrong": 9,
+  "earliness": 9.7,
+  "score": 41.1
+ },
+ {
+  "config": "block size+colour, permanent",
+  "accuracy": 0.967,
+  "wrong": 6,
+  "earliness": 8.3,
+  "score": 41.6
+ },
+ {
+  "config": "block size+colour+brand, permanent",
+  "accuracy": 0.97,
+  "wrong": 5,
+  "earliness": 6.2,
+  "score": 40.9
+ },
+ {
+  "config": "block size+colour, 1-word window",
+  "accuracy": 0.927,
+  "wrong": 18,
+  "earliness": 10.9,
+  "score": 37.6
+ },
+ {
+  "config": "block size+colour, 3-word window",
+  "accuracy": 0.943,
+  "wrong": 13,
+  "earliness": 8.3,
+  "score": 38.4
+ },
+ {
+  "config": "redundancy test only",
+  "accuracy": 0.977,
+  "wrong": 3,
+  "earliness": 3.5,
+  "score": 40.2
+ },
+ {
+  "config": "block size+colour + quiet 1",
+  "accuracy": 0.97,
+  "wrong": 5,
+  "earliness": 5.3,
+  "score": 40.3
+ }
+]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="PRECOG">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07080b"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8ff4d" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#57e3c4" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#57e3c4" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="260" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.05">
+    <path d="M0 65h1200M0 130h1200M0 195h1200"/>
+    <path d="M60 0v260M120 0v260M180 0v260M240 0v260M300 0v260M360 0v260M420 0v260M480 0v260M540 0v260M600 0v260M660 0v260M720 0v260M780 0v260M840 0v260M900 0v260M960 0v260M1020 0v260M1080 0v260M1140 0v260"/>
+  </g>
+  <circle cx="96" cy="130" r="7" fill="#c8ff4d" filter="url(#glow)"/>
+  <text x="128" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="64" font-weight="700" letter-spacing="14" fill="#eef1f6">PRECOG</text>
+  <text x="132" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="4.5" fill="#6b7484">SPECULATIVE EXECUTION FOR COMMERCE</text>
+  <rect x="820" y="206" width="320" height="3" fill="url(#fade)"/>
+  <text x="820" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5" fill="#8b93a1">1074 PRODUCTS &#8594; 1, BEFORE THE SENTENCE ENDS</text>
+</svg>

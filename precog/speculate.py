@@ -52,6 +52,7 @@ class Branch:
     eta_days: int = 2
     eta_city: str = "Bengaluru"
     mandate_cap: int | None = None
+    within_mandate: bool = True
     status: str = "speculative"      # speculative | committed | aborted
     built_at_word: int = 0
     cost_ms: float = 0.0
@@ -138,6 +139,7 @@ class Executor:
             eta_city=self.store.city,
             mandate_cap=cap,
             built_at_word=word,
+            within_mandate=(cap is None or total <= cap),
             cost_ms=round((time.perf_counter() - t0) * 1000, 3),
         )
         self.open[key] = b
