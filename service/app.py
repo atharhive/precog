@@ -91,7 +91,11 @@ class Handler(BaseHTTPRequestHandler):
             cat = idx.load(str(CAT))
             return _json(self, {"ok": True, "uptime_s": round(time.time() - _started, 1),
                                 "products": cat.n, "sessions": len(_sessions),
-                                "python": sys.version.split()[0]})
+                                "python": sys.version.split()[0],
+                                "rezolve": {"configured": bool(os.environ.get("REZOLVE_API_KEY")),
+                                            "capabilities": ["conversation-search",
+                                                             "semantic-search",
+                                                             "traceware-verify"]}})
         if p == "/api/ids":
             return _json(self, {"ids": idx.load(str(CAT)).ids})
         if p == "/api/dev":
