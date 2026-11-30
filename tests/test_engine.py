@@ -120,7 +120,7 @@ class Belief(unittest.TestCase):
         sizes = []
         for w in "get me olive size XS uh jacket by Urbanyx".split():
             p.feed(w)
-            sizes.append(p.mask().bit_count())
+            sizes.append(idx.bits(p.mask()))
         self.assertEqual(sizes, sorted(sizes, reverse=True))
         self.assertEqual(sizes[-1], 1)
 
@@ -128,7 +128,7 @@ class Belief(unittest.TestCase):
         m = CAT.price_mask(4500)
         self.assertTrue(all(int(CAT.rows[i]["price"]) <= 4500
                             for i in range(CAT.n) if (m >> i) & 1))
-        self.assertLess(m.bit_count(), CAT.n)
+        self.assertLess(idx.bits(m), CAT.n)
 
 
 class Decision(unittest.TestCase):

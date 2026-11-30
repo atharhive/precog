@@ -84,7 +84,7 @@ class Agent:
             self.trace.append({
                 "t": self.parser.t, "word": word,
                 "updates": [u.to_json() for u in updates],
-                "candidates": mask.bit_count(),
+                "candidates": idx.bits(mask),
                 "decision": reason,
                 "commit": self.committed,
                 "filters": self.parser.simple_filters(),
@@ -145,7 +145,7 @@ class Agent:
 
     def confidence(self, mask: int) -> float:
         """Posterior mass on the committed product under a uniform prior."""
-        n = max(1, mask.bit_count())
+        n = max(1, idx.bits(mask))
         return round(1.0 - 1.0 / (n + 1), 4)
 
     def state(self) -> dict:
@@ -153,7 +153,7 @@ class Agent:
             "request_id": self.request_id,
             "t": self.parser.t,
             "slots": self.parser.to_json(),
-            "candidates": self.parser.mask().bit_count(),
+            "candidates": idx.bits(self.parser.mask()),
             "committed": self.committed,
             "commit_at": self.commit_at,
             "filters": self.parser.filters(),

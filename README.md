@@ -2,6 +2,14 @@
 
 <img src="docs/banner.svg" alt="PRECOG: speculative execution for commerce" width="100%" />
 
+[![ci](https://github.com/atharhive/precog/actions/workflows/ci.yml/badge.svg)](https://github.com/atharhive/precog/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.12-3776AB?logo=python&logoColor=white)
+![dependencies](https://img.shields.io/badge/dependencies-0-2ea043)
+![tests](https://img.shields.io/badge/tests-35%20passing-2ea043)
+![latency](https://img.shields.io/badge/latency-12%20%C2%B5s%2Fword-57e3c4)
+![dev score](https://img.shields.io/badge/AgentX%20dev%20score-41.6%20%2F%2049.8-c8ff4d?labelColor=111111)
+![license](https://img.shields.io/badge/license-MIT-3b82f6)
+
 **An anticipatory shopping agent that builds the order before the sentence ends.**
 
 [AgentX: The Agentic Commerce Challenge](https://techfest.org/competitions/agentx) &middot; Techfest, IIT Bombay &times; Rezolve AI &middot; Challenge 1
@@ -21,6 +29,24 @@ one possible answer, and while the shopper is still speaking it pre-executes the
 transaction, so the last word arrives with an order already built and one tap from done.
 
 **Demo film:** [`film/precog-demo.mp4`](film/precog-demo.mp4) (1:51, silent, rebuilt by `film/build.sh`).
+
+## Tech stack
+
+No framework, no SDK, no build step, no model download. Every choice below is doing work.
+
+| layer | what it is | why |
+|---|---|---|
+| language | **Python 3.9+**, standard library only | the judged path must run on the organisers' interpreter with nothing installed; verified on 3.9, 3.10 and 3.12 in CI |
+| set algebra | **1074-bit integers** as bitsets | a catalogue is 134 bytes, so narrowing it is one AND and a popcount instead of a loop over products |
+| ranking | IDF-weighted lexical scoring, hand written | the fallback path when the structured parser and the catalogue disagree |
+| parsing | streaming lexicon + bigram folding, sticky cues | Indian English and Roman-Hindi money, sizes and synonyms, at 12 microseconds per word |
+| decision | optimal stopping under an asymmetric loss | a wrong commit costs about 22 words of earliness, so the policy is derived, not tuned |
+| execution | deterministic speculative executor, idempotent branch keys | pre-built transactions with free rollback, and a ledger that proves the cost |
+| transport | `urllib`, no client library | three Rezolve Labs calls, one header, one timeout, no dependency tree |
+| service | `ThreadingHTTPServer` | the demo has to be one command on a laptop with no venv |
+| frontend | **vanilla JS, CSS Grid, no bundler** | three columns, 1074 cells, zero install; the whole page is two static files |
+| film | **FFmpeg** concat, zoompan and drawtext | the video is rebuilt from the repo with `film/build.sh` |
+| CI | **GitHub Actions** | 35 tests plus the organisers' scorer on every push, across three Python versions |
 
 ## What is measured
 

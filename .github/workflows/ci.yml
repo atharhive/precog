@@ -9,8 +9,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.9", "3.12"]
+        python: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,6 +20,20 @@ jobs:
       - name: engineering tests
         run: python -m unittest discover -s tests -v
       - name: official scorer on the public dev set
+        run: python bench/evaluate.py --agent agent_entry.py
+
+  legacy:
+    # 3.9 is the version the starter kit documents, so it is tested for real
+    # rather than claimed: ubuntu-22.04 still ships a 3.9 toolchain.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: engineering tests on 3.9
+        run: python -m unittest discover -s tests -v
+      - name: official scorer on 3.9
         run: python bench/evaluate.py --agent agent_entry.py
 
   smoke:

@@ -15,6 +15,18 @@ DEFAULT_CATALOGUE = Path(__file__).resolve().parent.parent / "bench" / "catalogu
 FIELDS = ("category", "colour", "size", "brand")
 
 
+try:                       # Python 3.10+
+    _popcount = int.bit_count
+except AttributeError:      # Python 3.9
+    def _popcount(x: int) -> int:
+        return bin(x).count("1")
+
+
+def bits(mask: int) -> int:
+    """Population count of a bitset, on 3.9 as well as 3.10 and newer."""
+    return _popcount(mask)
+
+
 class Catalogue:
     """Immutable index over a catalogue CSV."""
 
